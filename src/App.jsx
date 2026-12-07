@@ -7,7 +7,6 @@ import {
   getCurrentlyPlaying,
   createSpotifyPlayer,
   transferPlayback,
-  playPauseSpotify,
 } from "./spotify";
 
 
@@ -18,7 +17,6 @@ export default function App() {
   const [spotifyReady, setSpotifyReady] = useState(false);
   const [player, setPlayer] = useState(null);
   const [deviceId, setDeviceId] = useState(null);
-  const [isPaused, setIsPaused] = useState(true);
 
   useEffect(() => {
     const initSpotify = async () => {
@@ -60,8 +58,6 @@ export default function App() {
       localPlayer = await createSpotifyPlayer(
         (state) => {
           if (!state) return;
-
-          setIsPaused(state.paused);
 
           const currentTrack = state.track_window?.current_track;
           if (currentTrack) {
